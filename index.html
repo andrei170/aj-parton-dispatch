@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A.J. Parton - Route &amp; Dispatch (Full)</title>
+<script src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
+<style>
+  :root{
+    --sidebar:#0e2230; --app-bg:#f3f6f8; --card:#ffffff; --line:#dfe6ec; --ink:#0e2230; --mut:#647686;
+    --teal:#1a9e8f; --accent:#2f7fb0; --good:#2fae5c; --warn:#e2a336; --bad:#e0554f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--app-bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  button{font:inherit;background:none;border:none;cursor:pointer;color:inherit}
+  .shell{display:grid;grid-template-columns:242px 1fr;min-height:100vh}
+  @media(max-width:760px){.shell{grid-template-columns:56px 1fr}}
+
+  .sidebar{background:var(--sidebar);color:#b8c7d2;padding:20px 14px;display:flex;flex-direction:column}
+  .sbrand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:800;font-size:15px;margin-bottom:6px;padding:0 6px}
+  .sbrand iconify-icon{color:var(--teal);font-size:20px}
+  @media(max-width:760px){.sbrand span{display:none}}
+  .sbtag{font-size:10.5px;color:#5f7383;padding:0 6px 20px;font-weight:600;letter-spacing:.04em}
+  @media(max-width:760px){.sbtag{display:none}}
+  .snav{display:flex;flex-direction:column;gap:2px}
+  .snav button{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:8px;font-size:13.5px;
+    color:#9db0bd;width:100%;text-align:left}
+  .snav button:hover{background:rgba(255,255,255,.06)}
+  .snav button.active{background:rgba(26,158,143,.24);color:#fff}
+  @media(max-width:760px){.snav button span{display:none}.snav button{justify-content:center}}
+  .snav iconify-icon{font-size:17px;flex-shrink:0}
+  .sfoot{margin-top:auto;padding:12px 8px 4px;font-size:11px;color:#5f7383;border-top:1px solid rgba(255,255,255,.08)}
+  @media(max-width:760px){.sfoot{display:none}}
+
+  .main{padding:26px 30px}
+  @media(max-width:700px){.main{padding:18px 16px}}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:10px}
+  .topbar h1{font-size:20px;font-weight:800}
+  .topbar .sub{font-size:13px;color:var(--mut);width:100%}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 24px}
+  @media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .stat .lab{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .stat .val{font-size:24px;font-weight:800;margin-top:6px}
+  .stat .val.warn{color:var(--warn)}.stat .val.good{color:var(--good)}.stat .val.bad{color:var(--bad)}.stat .val.teal{color:var(--teal)}
+  .stat .sub{font-size:12px;color:var(--mut);margin-top:4px}
+
+  .h2row{display:flex;justify-content:space-between;align-items:center;margin:24px 0 14px}
+  .h2row h2{font-size:15px;font-weight:800}
+  .h2row .note{font-size:12px;color:var(--mut)}
+
+  .tabpage{display:none}.tabpage.active{display:block}
+
+  .statusbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#123647,#0e2230);
+    color:#dbe9ec;border-radius:12px;padding:12px 18px;margin-bottom:14px;font-size:12.8px}
+  .statusbar .live{display:flex;align-items:center;gap:8px;font-weight:800;color:#fff}
+  .statusbar .live .dot{width:9px;height:9px;border-radius:50%;background:#2fae5c;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,174,92,.55)}70%{box-shadow:0 0 0 8px rgba(47,174,92,0)}100%{box-shadow:0 0 0 0 rgba(47,174,92,0)}}
+  .statusbar .sitem{display:flex;align-items:center;gap:7px;color:#9db0bd}
+  .statusbar .sitem b{color:#fff;font-weight:700}
+  .statusbar .sitem iconify-icon{color:#1a9e8f;font-size:16px}
+  .statusbar .sp{margin-left:auto}
+  @media(max-width:760px){.statusbar .sp{margin-left:0}}
+
+  /* load timeline */
+  .loadtl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+  .loadtl .lthead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .loadtl .lthead b{font-size:15px}
+  .loadtl .lthead .ltval{font-size:13px;color:var(--mut)}
+  .ltrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ltload{flex:1;min-width:120px}
+  .ltload .lname{font-size:11.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;display:flex;justify-content:space-between}
+  .ltbar{height:16px;background:#eef2f5;border-radius:99px;overflow:hidden}
+  .ltfill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#25b9a8)}
+  .ltfill.done{background:#9fd8cf}
+  .ltfill.empty{background:#eef2f5}
+  .lttip{display:flex;flex-direction:column;align-items:center;color:var(--accent);font-size:10px;font-weight:800;min-width:44px}
+  .lttip iconify-icon{font-size:18px}
+  .ltnote{font-size:12.5px;color:var(--mut);margin-top:12px;display:flex;align-items:center;gap:6px}
+  .ltnote iconify-icon{color:var(--teal);font-size:15px}
+
+  .routewrap{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}
+  @media(max-width:920px){.routewrap{grid-template-columns:1fr}}
+  .mapcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 8px 24px rgba(14,34,48,.06)}
+  .mapcard svg{width:100%;height:auto;display:block;border-radius:10px}
+  .maplegend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 6px 2px;font-size:12px;color:var(--mut)}
+  .maplegend span{display:flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .sq{width:10px;height:10px;border-radius:2px;display:inline-block}
+
+  .areacard{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:9px;
+    display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;transition:box-shadow .18s,border-color .18s}
+  .areacard:hover{border-color:var(--teal);box-shadow:0 6px 18px rgba(26,158,143,.13)}
+  .areacard.current{border-color:var(--teal);box-shadow:0 6px 18px rgba(26,158,143,.16)}
+  .areacard .anum{width:34px;height:34px;border-radius:9px;background:var(--sidebar);color:var(--teal);font-weight:800;
+    display:flex;align-items:center;justify-content:center;font-size:14px}
+  .areacard.current .anum{background:var(--teal);color:#fff}
+  .areacard .aname{font-weight:700;font-size:14px}
+  .areacard .ameta{font-size:11.5px;color:var(--mut);margin-top:2px}
+  .areacard .aload{text-align:right}
+  .areacard .aload b{font-size:14px}
+  .areacard .aload span{display:block;font-size:11px;color:var(--mut)}
+  .lchip{display:inline-block;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:rgba(47,127,176,.13);color:#245f85}
+
+  .expandcard{background:linear-gradient(135deg,#123647,#0e2230);color:#fff;border-radius:14px;padding:24px;margin-top:24px}
+  .expandcard h3{font-size:16px;margin-bottom:8px}
+  .expandcard p{color:#b0c1cd;font-size:13.5px;max-width:730px;margin-bottom:16px}
+  .replic{display:flex;gap:10px;flex-wrap:wrap}
+  .repchip{background:rgba(26,158,143,.2);border:1px solid rgba(26,158,143,.45);color:#a8ede3;font-size:12px;padding:6px 12px;border-radius:999px}
+
+  /* chase board */
+  .funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:8px}
+  @media(max-width:860px){.funnel{grid-template-columns:1fr 1fr}}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px;text-align:center;position:relative}
+  .fcard .fn{font-size:22px;font-weight:800}
+  .fcard .fl{font-size:11px;color:var(--mut);margin-top:3px;line-height:1.3}
+  .fcard .fp{font-size:11px;font-weight:800;color:var(--teal);margin-top:4px}
+  .fcard.bad .fn{color:var(--bad)}.fcard.good .fn{color:var(--good)}.fcard.warn .fn{color:var(--warn)}
+
+  .board{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;overflow-x:auto}
+  @media(max-width:1000px){.board{grid-template-columns:repeat(5,190px)}}
+  .col{background:#e7edf1;border-radius:12px;padding:12px}
+  .col .colhead{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);
+    padding:4px 6px 10px;display:flex;justify-content:space-between}
+  .ccard{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;
+    padding:10px 11px;margin-bottom:9px;font-size:12.5px}
+  .ccard .cn{font-weight:700;margin-bottom:2px}
+  .ccard .cm{color:var(--mut);font-size:11px}
+  .col.warn .ccard{border-left-color:var(--warn)}
+  .col.good .ccard{border-left-color:var(--good)}
+  .col.dead .ccard{border-left-color:#9db0bd;opacity:.75}
+  .autotag{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#0f6b60;
+    background:#e9f6f3;border-radius:99px;padding:2px 6px;display:inline-block;margin-top:6px}
+
+  /* rules */
+  .rulegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:760px){.rulegrid{grid-template-columns:1fr}}
+  .rulecard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;border-left:3px solid var(--teal)}
+  .rulecard iconify-icon{color:var(--teal);font-size:24px;margin-bottom:8px;display:block}
+  .rulecard h4{font-size:15px;margin-bottom:5px}
+  .rulecard p{font-size:13px;color:var(--mut)}
+  .rulecard .rval{font-weight:800;color:var(--ink)}
+
+  .fitcheck{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(14,34,48,.06)}
+  .fchead{background:var(--sidebar);color:#fff;padding:13px 18px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:9px}
+  .fchead iconify-icon{color:var(--teal);font-size:20px}
+  .fcbody{padding:18px 20px}
+  .fcq{background:#f2f6f8;border:1px solid var(--line);border-radius:9px;padding:12px 14px;font-size:13.5px;margin-bottom:14px}
+  .fcq b{color:var(--ink)}
+  .fcresult{display:flex;gap:12px;align-items:flex-start}
+  .fcicon{width:36px;height:36px;border-radius:50%;background:#e9f6f3;color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .fcresult.no .fcicon{background:#fbeee0;color:var(--warn)}
+  .fcresult p{font-size:13.5px;color:var(--mut)}
+  .fcresult p b{color:var(--ink)}
+  .fcresult+.fcresult{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+
+  /* gallonage + estimator */
+  .estcard{background:linear-gradient(135deg,#0f6b60,#0e2230);color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:18px}
+  .estcard h3{color:#fff;font-size:16px;margin-bottom:8px}
+  .estcard>p{color:#b7ded6;font-size:13.5px;margin-bottom:16px;max-width:640px}
+  .estflow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .estbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px 15px;font-size:12.8px}
+  .estbox b{display:block;font-size:16px;margin-top:2px}
+  .estarrow{color:#7fd8cd;font-size:18px}
+  .gal{display:flex;flex-direction:column;gap:9px}
+  .galrow{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 16px;display:grid;
+    grid-template-columns:1fr 110px 110px 120px;gap:12px;align-items:center;font-size:13.5px}
+  @media(max-width:780px){.galrow{grid-template-columns:1fr 1fr}}
+  .galrow .gname{font-weight:700}
+  .galrow .gmeta{font-size:11.5px;color:var(--mut);margin-top:2px}
+  .glab{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:700;display:block;margin-bottom:2px}
+  .gval{font-weight:800}
+  .gest{color:var(--warn)}
+  .gtot{background:linear-gradient(135deg,#123647,#0e2230);color:#fff;border-radius:13px;padding:16px 20px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+  .gtot .gt{text-align:center}
+  .gtot .gt .n{font-size:22px;font-weight:800}
+  .gtot .gt .l{font-size:11.5px;color:#9db0bd;margin-top:2px}
+
+  /* chat */
+  .chatwrap{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
+  @media(max-width:920px){.chatwrap{grid-template-columns:1fr}}
+  .chat{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(14,34,48,.07)}
+  .chathead{background:var(--sidebar);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px}
+  .chathead iconify-icon{color:var(--teal);font-size:22px}
+  .chathead b{font-size:14.5px}
+  .chathead .cstat{margin-left:auto;font-size:11.5px;color:#8fd8cd;display:flex;align-items:center;gap:6px}
+  .chathead .cstat:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--good)}
+  .chatlog{padding:20px;display:flex;flex-direction:column;gap:14px;background:#f7fafb}
+  .brow{display:flex;gap:10px;align-items:flex-end;max-width:88%}
+  .brow.me{align-self:flex-end;flex-direction:row-reverse}
+  .brow.bot{align-self:flex-start}
+  .avatar{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .avatar.bot{background:#0e2230;color:#1a9e8f}
+  .avatar.me{background:var(--teal);color:#fff}
+  .bubble{padding:11px 14px;border-radius:14px;font-size:13.7px;line-height:1.5}
+  .bubble.me{background:var(--sidebar);color:#fff;border-bottom-right-radius:4px}
+  .bubble.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+  .bubble.bot b{color:var(--teal)}
+  .btime{font-size:10.5px;color:#93a2ac;margin-top:4px}
+  .brow.me .btime{text-align:right}
+  .bubble .chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .bubble .chip{background:rgba(26,158,143,.12);border:1px solid rgba(26,158,143,.4);color:#0f6b60;font-size:12px;
+    font-weight:700;padding:6px 11px;border-radius:999px;display:flex;align-items:center;gap:5px}
+  .typing{display:flex;gap:4px;align-items:center;padding:13px 15px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;border-bottom-left-radius:4px;width:fit-content}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#9db0bd;display:inline-block;animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  .chatinput{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line);background:#fff}
+  .chatinput .fake{flex:1;background:#eef2f5;border-radius:99px;padding:11px 15px;font-size:13px;color:#93a2ac}
+  .chatinput .send{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .chatside h3{font-size:17px;margin-bottom:10px}
+  .chatside>p{color:var(--mut);font-size:14px;margin-bottom:16px}
+  .sideList{list-style:none}
+  .sideList li{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .sideList li:last-child{border-bottom:none}
+  .sideList iconify-icon{color:var(--teal);font-size:21px;flex-shrink:0;margin-top:2px}
+  .sideList b{display:block;font-size:14.5px;margin-bottom:2px}
+  .sideList span{font-size:13px;color:var(--mut)}
+
+  .pin{cursor:pointer}
+  .pin circle{transition:fill .2s,stroke-width .2s}
+  .pin.hl circle,.pin.current circle{fill:#e2a336;stroke-width:4}
+  .routeline{stroke-dasharray:1100;stroke-dashoffset:1100;animation:draw 2.6s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes bub{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+  @media(prefers-reduced-motion:reduce){.routeline,.brow,.typing i,.live .dot{animation:none!important}.routeline{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="sidebar">
+    <div class="sbrand"><iconify-icon icon="ph:truck-fill"></iconify-icon><span>A.J. Parton</span></div>
+    <div class="sbtag">Route &amp; Dispatch, full build</div>
+    <div class="snav">
+      <button class="active" data-tab="route"><iconify-icon icon="ph:path"></iconify-icon><span>Today's Route</span></button>
+      <button data-tab="chase"><iconify-icon icon="ph:list-checks"></iconify-icon><span>The Chase Board</span></button>
+      <button data-tab="rules"><iconify-icon icon="ph:sliders-horizontal"></iconify-icon><span>Capacity &amp; Rules</span></button>
+      <button data-tab="gallonage"><iconify-icon icon="ph:drop"></iconify-icon><span>Gallonage</span></button>
+      <button data-tab="assistant"><iconify-icon icon="ph:chat-circle-dots"></iconify-icon><span>Ask The Assistant</span></button>
+    </div>
+    <div class="sfoot">Illustrative snapshot. Figures and names are examples, not real business data.</div>
+  </div>
+
+  <div class="main">
+
+    <!-- ROUTE -->
+    <div id="page-route" class="tabpage active">
+      <div class="topbar"><h1>Today's Route</h1><div class="sub">16 tanks, grouped into areas, built last night. Tanker fills, tips, and reloads across the day.</div></div>
+
+      <div class="statusbar">
+        <span class="live"><span class="dot"></span> On route</span>
+        <span class="sitem"><iconify-icon icon="ph:map-pin-fill"></iconify-icon>Area <b>2 of 5</b>, Gnosall</span>
+        <span class="sitem"><iconify-icon icon="ph:stack-fill"></iconify-icon>Load <b>1 of 3</b></span>
+        <span class="sitem"><iconify-icon icon="ph:recycle-fill"></iconify-icon>Tip after Stafford</span>
+        <span class="sitem sp"><iconify-icon icon="ph:drop-fill"></iconify-icon>Tanker <b>72%</b></span>
+      </div>
+
+      <div class="loadtl">
+        <div class="lthead"><b>Loads &amp; tips</b><span class="ltval">16 tanks &middot; ~9,450 gal &middot; 3 loads &middot; hard cap 3,000 per load</span></div>
+        <div class="ltrow">
+          <div class="ltload"><div class="lname"><span>Load 1</span><span>2,150 / 3,000</span></div><div class="ltbar"><div class="ltfill" style="width:72%"></div></div></div>
+          <div class="lttip"><iconify-icon icon="ph:recycle-fill"></iconify-icon>Tip</div>
+          <div class="ltload"><div class="lname"><span>Load 2</span><span>0 / 3,000</span></div><div class="ltbar"><div class="ltfill empty" style="width:0%"></div></div></div>
+          <div class="lttip"><iconify-icon icon="ph:recycle-fill"></iconify-icon>Tip</div>
+          <div class="ltload"><div class="lname"><span>Load 3</span><span>0 / 3,000</span></div><div class="ltbar"><div class="ltfill empty" style="width:0%"></div></div></div>
+        </div>
+        <div class="ltnote"><iconify-icon icon="ph:info-fill"></iconify-icon> The assistant tells you the best point to tip, so you never turn up to a stop with a full tanker.</div>
+      </div>
+
+      <div class="routewrap">
+        <div class="mapcard">
+          <svg viewBox="0 0 600 430" role="img" aria-label="Route map of today's areas">
+            <rect x="0" y="0" width="600" height="430" fill="#eef4f2"/>
+            <g opacity="0.55">
+              <path d="M-10,30 q120,-25 220,10 q80,40 -20,90 q-140,40 -210,-25 Z" fill="#e2ede0"/>
+              <path d="M360,290 q120,-20 240,25 l0,120 l-260,0 q-40,-90 20,-145 Z" fill="#e2ede0"/>
+            </g>
+            <path d="M-20,150 C120,180 220,120 340,170 460,220 540,180 620,210" fill="none" stroke="#cfe3ec" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+            <g stroke="#d5e0dc" stroke-width="6" fill="none" stroke-linecap="round">
+              <path d="M-20,360 C120,330 200,400 340,360 480,320 560,380 620,350"/>
+              <path d="M60,-20 C90,120 40,220 120,300 190,370 160,430 200,450"/>
+              <path d="M-20,120 C160,150 300,90 430,140 520,175 600,140 620,150"/>
+            </g>
+            <!-- route: depot -> A -> B -> tip(works) -> C -> D -> tip -> E -->
+            <path class="routeline" d="M70,385 L150,300 L280,330 L330,400 L230,205 L420,250 L330,400 L520,150"
+                  fill="none" stroke="#1a9e8f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- mile-ish labels -->
+            <g font-family="inherit" font-size="10.5" fill="#5f8f86" font-weight="700" text-anchor="middle">
+              <text x="105" y="337">8 mi</text>
+              <text x="220" y="308">7 mi</text>
+              <text x="290" y="255">tip</text>
+              <text x="330" y="225">9 mi</text>
+              <text x="480" y="192">12 mi</text>
+            </g>
+            <!-- works / tip site -->
+            <g font-family="inherit" text-anchor="middle">
+              <rect x="316" y="386" width="28" height="28" rx="6" fill="#2f7fb0" stroke="#fff" stroke-width="2.5"/>
+              <text x="330" y="405" font-size="13" font-weight="800" fill="#fff">W</text>
+              <text x="330" y="428" font-size="11" font-weight="600" fill="#7b8c94">Works, tip here</text>
+            </g>
+            <!-- area clusters -->
+            <g font-family="inherit" text-anchor="middle">
+              <g class="pin" data-pin="D"><circle cx="70" cy="385" r="14" fill="#1a9e8f" stroke="#fff" stroke-width="2.5"/><text x="70" y="390" font-size="12" font-weight="800" fill="#fff">D</text></g>
+              <g class="pin" data-pin="A"><circle cx="150" cy="300" r="19" fill="#0e2230" stroke="#fff" stroke-width="2.5"/><text x="150" y="305" font-size="13" font-weight="800" fill="#fff">3</text><text x="150" y="272" font-size="11" font-weight="600" fill="#7b8c94">Eccleshall</text></g>
+              <g class="pin current" data-pin="B"><circle cx="280" cy="330" r="19" fill="#0e2230" stroke="#fff" stroke-width="2.5"/><text x="280" y="335" font-size="13" font-weight="800" fill="#fff">3</text><text x="280" y="362" font-size="11" font-weight="600" fill="#7b8c94">Gnosall</text></g>
+              <g class="pin" data-pin="C"><circle cx="230" cy="205" r="20" fill="#0e2230" stroke="#fff" stroke-width="2.5"/><text x="230" y="210" font-size="13" font-weight="800" fill="#fff">4</text><text x="230" y="177" font-size="11" font-weight="600" fill="#7b8c94">Stafford</text></g>
+              <g class="pin" data-pin="Dn"><circle cx="420" cy="250" r="19" fill="#0e2230" stroke="#fff" stroke-width="2.5"/><text x="420" y="255" font-size="13" font-weight="800" fill="#fff">3</text><text x="420" y="288" font-size="11" font-weight="600" fill="#7b8c94">Newport</text></g>
+              <g class="pin" data-pin="E"><circle cx="520" cy="150" r="19" fill="#0e2230" stroke="#fff" stroke-width="2.5"/><text x="520" y="155" font-size="13" font-weight="800" fill="#fff">3</text><text x="520" y="128" font-size="11" font-weight="600" fill="#7b8c94">Mkt Drayton</text></g>
+            </g>
+            <g transform="translate(566,36)" font-family="inherit" text-anchor="middle">
+              <circle r="15" fill="#fff" stroke="#d5e0dc" stroke-width="1.5"/>
+              <path d="M0,-9 L4,4 L0,1 L-4,4 Z" fill="#1a9e8f"/>
+              <text y="-18" font-size="9" font-weight="800" fill="#647686">N</text>
+            </g>
+            <!-- tanker -->
+            <g>
+              <g>
+                <animateMotion dur="9s" repeatCount="indefinite" path="M70,385 L150,300 L280,330 L330,400 L230,205 L420,250 L330,400 L520,150"/>
+                <rect x="-11" y="-5" width="15" height="10" rx="2.5" fill="#0e2230"/>
+                <rect x="4" y="-2.5" width="7" height="7.5" rx="1.5" fill="#1a9e8f"/>
+                <circle cx="-6" cy="6" r="2.2" fill="#3a5563"/>
+                <circle cx="7" cy="6" r="2.2" fill="#3a5563"/>
+              </g>
+            </g>
+          </svg>
+          <div class="maplegend">
+            <span><span class="dot" style="background:#1a9e8f"></span> Yard &amp; route</span>
+            <span><span class="dot" style="background:#0e2230"></span> Area (tanks in it)</span>
+            <span><span class="sq" style="background:#2f7fb0"></span> Works, tip &amp; reload</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="areacard" data-area="A"><div class="anum">A</div><div><div class="aname">Eccleshall</div><div class="ameta">3 tanks &middot; ~1,750 gal</div></div><div class="aload"><b>Load 1</b><span class="lchip">fits</span></div></div>
+          <div class="areacard current" data-area="B"><div class="anum">B</div><div><div class="aname">Gnosall &middot; here now</div><div class="ameta">3 tanks &middot; ~1,700 gal</div></div><div class="aload"><b>Load 1</b><span class="lchip">tips after</span></div></div>
+          <div class="areacard" data-area="C"><div class="anum">C</div><div><div class="aname">Stafford</div><div class="ameta">4 tanks &middot; ~2,350 gal</div></div><div class="aload"><b>Load 2</b><span class="lchip">fits</span></div></div>
+          <div class="areacard" data-area="Dn"><div class="anum">D</div><div><div class="aname">Newport</div><div class="ameta">3 tanks &middot; ~1,900 gal</div></div><div class="aload"><b>Load 3</b><span class="lchip">fits</span></div></div>
+          <div class="areacard" data-area="E"><div class="anum">E</div><div><div class="aname">Market Drayton</div><div class="ameta">3 tanks &middot; ~1,750 gal</div></div><div class="aload"><b>Load 3</b><span class="lchip">fits</span></div></div>
+        </div>
+      </div>
+
+      <div class="expandcard">
+        <h3>Route scheduling was your biggest time drain. Now it builds itself.</h3>
+        <p>You told me it: printing off the day's tanks, plugging each one into the routing app, working out who's in which area and whether the tanker can take them. Here it's done overnight. Sixteen tanks grouped into areas, three to an area, kept under the 3,000-gallon cap per load, with the tips slotted in at the right point so you never drive to a stop full. All the backpacking before the call is finished before you wake up.</p>
+        <div class="replic">
+          <span class="repchip">16 tanks grouped into 5 areas</span>
+          <span class="repchip">3,000-gallon cap respected per load</span>
+          <span class="repchip">Tips slotted in automatically</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHASE BOARD -->
+    <div id="page-chase" class="tabpage">
+      <div class="topbar"><h1>The Chase Board</h1><div class="sub">The chasing and chasing, done for you. You only ring the ones worth ringing.</div></div>
+
+      <div class="h2row"><h2>This Month's Chase, By The Numbers</h2><div class="note">Your funnel, run automatically</div></div>
+      <div class="funnel">
+        <div class="fcard"><div class="fn">280</div><div class="fl">Due this month</div></div>
+        <div class="fcard good"><div class="fn">168</div><div class="fl">Reply first time</div><div class="fp">60%</div></div>
+        <div class="fcard bad"><div class="fn">112</div><div class="fl">No reply in a week</div><div class="fp">40%</div></div>
+        <div class="fcard warn"><div class="fn">45</div><div class="fl">Come back on the 2nd nudge</div><div class="fp">40% of those</div></div>
+        <div class="fcard"><div class="fn">67</div><div class="fl">Auto given up, logged</div><div class="fp">no reply</div></div>
+      </div>
+      <p style="font-size:12.5px;color:var(--mut);margin:6px 0 4px">All the reminders and the week-later follow-ups go out on their own. The <b>213 who came back</b> land on your list to book. You never chase a single one by hand.</p>
+
+      <div class="h2row"><h2>Where Everyone Is Right Now</h2><div class="note">Moves along on its own, no diary</div></div>
+      <div class="board">
+        <div class="col">
+          <div class="colhead"><span>Due</span><span>280</span></div>
+          <div class="ccard"><div class="cn">Bramble Farm</div><div class="cm">Eccleshall &middot; due this week</div><div class="autotag">reminder queued</div></div>
+          <div class="ccard"><div class="cn">Oak Cottage</div><div class="cm">Gnosall &middot; due in 5 days</div><div class="autotag">reminder queued</div></div>
+        </div>
+        <div class="col good">
+          <div class="colhead"><span>Replied, to book</span><span>213</span></div>
+          <div class="ccard"><div class="cn">M. Bramble</div><div class="cm">"Yes please, any day next week"</div><div class="autotag">ready to slot</div></div>
+          <div class="ccard"><div class="cn">Hillcrest Farm</div><div class="cm">Wants Thursday</div><div class="autotag">ready to slot</div></div>
+        </div>
+        <div class="col warn">
+          <div class="colhead"><span>No reply, 1st nudge</span><span>112</span></div>
+          <div class="ccard"><div class="cn">R. Collins</div><div class="cm">No reply, 6 days</div><div class="autotag">2nd nudge in 1 day</div></div>
+          <div class="ccard"><div class="cn">Wedding Venue</div><div class="cm">No reply, 4 days</div><div class="autotag">2nd nudge queued</div></div>
+        </div>
+        <div class="col warn">
+          <div class="colhead"><span>2nd nudge sent</span><span>67</span></div>
+          <div class="ccard"><div class="cn">K. Ndlovu</div><div class="cm">Followed up after a week</div><div class="autotag">waiting</div></div>
+        </div>
+        <div class="col dead">
+          <div class="colhead"><span>Given up</span><span>67</span></div>
+          <div class="ccard"><div class="cn">Old Mill House</div><div class="cm">No reply to either. Kept on file</div><div class="autotag">re-try next cycle</div></div>
+        </div>
+      </div>
+
+      <div class="expandcard">
+        <h3>They're not polite enough to say "we're OK". So it stops mattering.</h3>
+        <p>You said the killer is people who just never reply, so you're left chasing and chasing and never knowing. Here the system sends the first reminder, waits a week, sends the second, and if there's still nothing it quietly gives up and keeps them on file for next time. The 213 who did come back are the only names you see, ready to book. The chasing is done, you just make the calls that count.</p>
+        <div class="replic">
+          <span class="repchip">First reminder and week-later follow-up automatic</span>
+          <span class="repchip">Non-repliers parked, not chased forever</span>
+          <span class="repchip">You only ring warm customers</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPACITY & RULES -->
+    <div id="page-rules" class="tabpage">
+      <div class="topbar"><h1>Capacity &amp; Rules</h1><div class="sub">Your rules, built in, so a customer's fit is worked out before you ever ring them.</div></div>
+
+      <div class="h2row"><h2>The Rules It Never Breaks</h2><div class="note">Exactly how you run the tanker</div></div>
+      <div class="rulegrid">
+        <div class="rulecard"><iconify-icon icon="ph:gauge-fill"></iconify-icon><h4>Hard cap <span class="rval">3,000 gallons</span> per load</h4><p>Never planned over the tanker's limit. When a load would tip over, it splits the run and slots a trip to the works.</p></div>
+        <div class="rulecard"><iconify-icon icon="ph:map-pin-area-fill"></iconify-icon><h4>About <span class="rval">3 tanks</span> to an area</h4><p>Groups the round so the tanker isn't criss-crossing two counties for single jobs. Roughly three per area, more only if they fit the load.</p></div>
+        <div class="rulecard"><iconify-icon icon="ph:copy-fill"></iconify-icon><h4>Over <span class="rval">2,000 gallons</span> = 2 loads</h4><p>A big tank is automatically planned as two loads with a tip in between, rather than being crammed into one and going over.</p></div>
+        <div class="rulecard"><iconify-icon icon="ph:buildings-fill"></iconify-icon><h4>Over <span class="rval">3,000 gallons</span> = multiple trips</h4><p>The wedding venue and the big commercial tanks get a proper multi-trip plan, worked out in advance, not a nasty surprise on the day.</p></div>
+      </div>
+
+      <div class="h2row"><h2>Fit Checked Before You Call</h2><div class="note">The bit that stops the wasted phone calls</div></div>
+      <div class="fitcheck">
+        <div class="fchead"><iconify-icon icon="ph:magnifying-glass-fill"></iconify-icon> "Can I fit this customer in?"</div>
+        <div class="fcbody">
+          <div class="fcq">You ask: <b>"Can I add Mrs Powell at Newport, about 2,400 gallons, on today's run?"</b></div>
+          <div class="fcresult no">
+            <div class="fcicon"><iconify-icon icon="ph:x-bold"></iconify-icon></div>
+            <p><b>Not today.</b> Newport already has 3 tanks this run, and at 2,400 gallons she needs 2 loads, which won't fit what's left in the tanker after Load 3.</p>
+          </div>
+          <div class="fcresult">
+            <div class="fcicon"><iconify-icon icon="ph:check-bold"></iconify-icon></div>
+            <p><b>But Thursday works.</b> She fits Load 1 on the next Newport day with room to spare. Want the assistant to pencil her in and text her the slot?</p>
+          </div>
+          <p style="font-size:12.5px;color:var(--mut);margin-top:14px">You get the answer <b>before</b> you pick up the phone, so you're not ringing someone in their area only to find they don't fit.</p>
+        </div>
+      </div>
+
+      <div class="expandcard">
+        <h3>The worst call is ringing someone who doesn't fit. That call goes away.</h3>
+        <p>You told me the hardest part is calling a customer in their area and then finding they don't fit the run. The system already knows the tanker's cap, how many are in that area, and whether a big tank needs splitting, so it tells you who genuinely fits before you dial. No more working it all out in your head first, and no more wasted calls.</p>
+        <div class="replic">
+          <span class="repchip">3,000-gallon cap never broken</span>
+          <span class="repchip">Big tanks split into loads automatically</span>
+          <span class="repchip">Fit worked out before the call</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLONAGE -->
+    <div id="page-gallonage" class="tabpage">
+      <div class="topbar"><h1>Gallonage</h1><div class="sub">What comes off each tank, and a sensible estimate when the customer hasn't a clue.</div></div>
+
+      <div class="estcard">
+        <h3>The estimator, for the 99% who don't know their tank size</h3>
+        <p>You said it yourself, almost nobody knows how big their tank is, and new customers leave you blind. From the property and tank type it puts a sensible number in so the round maths still works, then corrects it to the real figure the first time you empty them.</p>
+        <div class="estflow">
+          <div class="estbox">New customer, 3-bed, off mains<b>Doesn't know size</b></div>
+          <span class="estarrow"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+          <div class="estbox">Typical for that type<b>~600 gallons</b></div>
+          <span class="estarrow"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+          <div class="estbox">Planned into the load<b>Not blind any more</b></div>
+          <span class="estarrow"><iconify-icon icon="ph:arrow-right-bold"></iconify-icon></span>
+          <div class="estbox">First empty<b>Locks the real figure</b></div>
+        </div>
+      </div>
+
+      <div class="h2row"><h2>Today So Far</h2><div class="note">Most tanks 500-700 gallons, logged as you go</div></div>
+      <div class="gal">
+        <div class="galrow"><div><div class="gname">Jane, Bramble Farm</div><div class="gmeta">Eccleshall &middot; 08:40</div></div><div><span class="glab">Collected</span><span class="gval">640 gal</span></div><div><span class="glab">Was estimated</span><span class="gval">600</span></div><div><span class="glab">Next due</span><span class="gval">+12 mo</span></div></div>
+        <div class="galrow"><div><div class="gname">Oak Cottage</div><div class="gmeta">Gnosall &middot; 09:25</div></div><div><span class="glab">Collected</span><span class="gval">520 gal</span></div><div><span class="glab">Known size</span><span class="gval">550</span></div><div><span class="glab">Next due</span><span class="gval">+12 mo</span></div></div>
+        <div class="galrow"><div><div class="gname">New: Fold Farm</div><div class="gmeta">Gnosall &middot; 09:55</div></div><div><span class="glab">Collected</span><span class="gval">700 gal</span></div><div><span class="glab">Est. was</span><span class="gval gest">600</span></div><div><span class="glab">Now on file</span><span class="gval">700</span></div></div>
+        <div class="galrow"><div><div class="gname">Hillcrest Farm</div><div class="gmeta">Stafford &middot; large tank</div></div><div><span class="glab">Est. next</span><span class="gval gest">~1,100</span></div><div><span class="glab">Rule</span><span class="gval">split load</span></div><div><span class="glab">Next due</span><span class="gval">+6 mo</span></div></div>
+      </div>
+      <div class="gtot">
+        <div class="gt"><div class="n">1,860</div><div class="l">Gallons off in Load 1 so far</div></div>
+        <div class="gt"><div class="n">3</div><div class="l">Loads planned, 2 tips</div></div>
+        <div class="gt"><div class="n">~9,450</div><div class="l">Gallons across the day</div></div>
+      </div>
+    </div>
+
+    <!-- ASSISTANT -->
+    <div id="page-assistant" class="tabpage">
+      <div class="topbar"><h1>Ask The Assistant</h1><div class="sub">All the backpacking before the call, done. You just talk to it, then take the call.</div></div>
+      <div class="chatwrap">
+        <div class="chat">
+          <div class="chathead"><iconify-icon icon="ph:chat-circle-dots-fill"></iconify-icon><b>Round Assistant</b><span class="cstat">Online</span></div>
+          <div class="chatlog">
+            <div class="brow me"><div class="avatar me"><iconify-icon icon="ph:user-fill"></iconify-icon></div><div><div class="bubble me">I'm in Gnosall with room in this load. Anyone due near here I can fill up with?</div><div class="btime">09:31</div></div></div>
+            <div class="brow bot"><div class="avatar bot"><iconify-icon icon="ph:robot-fill"></iconify-icon></div><div><div class="bubble bot">You've about <b>850 gallons</b> left in Load 1. Two due near Gnosall: <b>Fold Farm</b> (est. 600) and <b>Mary</b> (est. 550). Fold Farm fits now, Mary would tip you over the 3,000 cap so she's better after the tip.
+              <div class="chips"><span class="chip"><iconify-icon icon="ph:phone-fill"></iconify-icon> Call Fold Farm</span><span class="chip"><iconify-icon icon="ph:plus-bold"></iconify-icon> Add to Load 1</span></div></div><div class="btime">09:31</div></div></div>
+            <div class="brow me"><div class="avatar me"><iconify-icon icon="ph:user-fill"></iconify-icon></div><div><div class="bubble me">The wedding venue rang, they want doing. It's a big one.</div><div class="btime">09:33</div></div></div>
+            <div class="brow bot"><div class="avatar bot"><iconify-icon icon="ph:robot-fill"></iconify-icon></div><div><div class="bubble bot">That tank's about <b>6,000 gallons</b>, so it's a <b>two-trip job</b> under your rules. I'd give it its own morning next week, two loads with a tip between. Want me to pencil it and text them a date?
+              <div class="chips"><span class="chip"><iconify-icon icon="ph:calendar-plus-fill"></iconify-icon> Pencil, 2 trips</span></div></div><div class="btime">09:33</div></div></div>
+            <div class="brow me"><div class="avatar me"><iconify-icon icon="ph:user-fill"></iconify-icon></div><div><div class="bubble me">Can I fit Mrs Powell, Newport, about 2,400 gallons, on today?</div><div class="btime">09:35</div></div></div>
+            <div class="brow bot"><div class="avatar bot"><iconify-icon icon="ph:robot-fill"></iconify-icon></div><div><div class="bubble bot">Not today, Newport's already got 3 and 2,400 needs 2 loads. <b>Thursday's Newport run</b> fits her in Load 1 with room. Shall I book it and let her know?
+              <div class="chips"><span class="chip"><iconify-icon icon="ph:check-bold"></iconify-icon> Book Thursday</span></div></div><div class="btime">09:35</div></div></div>
+            <div class="brow bot" id="typingRow"><div class="avatar bot"><iconify-icon icon="ph:robot-fill"></iconify-icon></div><div class="typing"><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="chatinput"><div class="fake">Ask about capacity, an area, or a customer...</div><div class="send"><iconify-icon icon="ph:paper-plane-tilt-fill"></iconify-icon></div></div>
+        </div>
+        <div class="chatside">
+          <h3>The backpacking before the call, gone</h3>
+          <p>Everything you used to work out in your head before ringing someone, who's in the area, the gallons, whether the tanker can take them, is done. You ask, it answers, you make the call.</p>
+          <ul class="sideList">
+            <li><iconify-icon icon="ph:brain-fill"></iconify-icon><div><b>It does the working out</b><span>Capacity, area and gallons checked before you dial, so no wasted calls.</span></div></li>
+            <li><iconify-icon icon="ph:scales-fill"></iconify-icon><div><b>It knows your rules</b><span>3,000 cap, 3 to an area, big tanks split. It won't suggest anyone who doesn't fit.</span></div></li>
+            <li><iconify-icon icon="ph:phone-outgoing-fill"></iconify-icon><div><b>You just take and make calls</b><span>The thinking is done. All that's left for you is talking to the customer.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function revealChat(){
+    document.querySelectorAll('#page-assistant .brow').forEach((b,i)=>{
+      b.style.animation='none';void b.offsetWidth;b.style.animation='bub .45s '+(i*0.5)+'s both';
+    });
+  }
+  function redrawRoute(){
+    const l=document.querySelector('#page-route .routeline');
+    if(l){l.style.animation='none';void l.getBoundingClientRect();l.style.animation='draw 2.6s ease forwards';}
+  }
+  document.querySelectorAll('.areacard[data-area]').forEach(a=>{
+    const pin=document.querySelector('.pin[data-pin="'+a.dataset.area+'"]');
+    if(!pin)return;
+    a.addEventListener('mouseenter',()=>pin.classList.add('hl'));
+    a.addEventListener('mouseleave',()=>pin.classList.remove('hl'));
+  });
+  document.querySelectorAll('.snav button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.snav button').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tabpage').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      const tab=btn.dataset.tab;
+      document.getElementById('page-'+tab).classList.add('active');
+      if(tab==='assistant')revealChat();
+      if(tab==='route')redrawRoute();
+    });
+  });
+</script>
+
+</body>
+</html>
